@@ -92,7 +92,7 @@ h2 { font-size: clamp(25px, 7vw, 33px); }
 .video-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
 .video-heading > span { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; background: #ffeaf1; font-size: 20px; }
 .video-heading strong, .video-heading small { display: block; }.video-heading strong { font-size: 12px; }.video-heading small { margin-top: 2px; color: #ad91a0; font-size: 10px; }
-.video-memory video { width: 100%; display: block; max-height: 320px; border-radius: 12px; background: #f3dfe7; }
+.video-memory img { width: 100%; display: block; max-height: 420px; object-fit: contain; border-radius: 12px; background: #f3dfe7; }
 .video-note { margin: 8px 0 0; color: #ae92a0; font-size: 10px; }
 .final-art { position: relative; width: 150px; height: 138px; margin: 18px auto 21px; display: grid; place-items: center; color: #ee82a4; }
 .final-art span { font-size: 100px; line-height: 1; text-shadow: 0 10px 0 #ffd9e5; animation: heartbeat 1.5s ease-in-out infinite; }
