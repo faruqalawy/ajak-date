@@ -165,3 +165,10 @@ h2 { font-size: clamp(25px, 7vw, 33px); }
   position: absolute; left: 50%; top: 50%; z-index: 1;
   transform: translate(-50%, -50%); pointer-events: none;
 }
+
+/* Keep the stage centered at any width and avoid a height jump when NGGAK starts moving. */
+.choice-stage, .choice-stage.has-fleeing, .choice-stage.no-final {
+  min-height: 210px;
+  margin-left: 0; margin-right: 0;
+  left: 50%; transform: translateX(-50%);
+}

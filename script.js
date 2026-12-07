@@ -83,7 +83,21 @@
     return min + Math.random() * Math.max(0, max - min);
   }
 
+  function glideFrom(el, first, last) {
+    if (!el.animate) return;
+    const dx = first.left + first.width / 2 - (last.left + last.width / 2);
+    const dy = first.top + first.height / 2 - (last.top + last.height / 2);
+    if (!dx && !dy) return;
+    el.animate([
+      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px))" },
+      { transform: "translate(-50%, -50%)" }
+    ], { duration: 420, easing: "cubic-bezier(.22,.8,.3,1)" });
+  }
+
   function placeNoButtonAroundYes() {
+    const firstMove = !choiceStage.classList.contains("has-fleeing");
+    const yesBefore = yesButton.getBoundingClientRect();
+    const noBefore = noButton.getBoundingClientRect();
     choiceStage.classList.add("has-fleeing");
 
     const stageRect = choiceStage.getBoundingClientRect();
@@ -159,6 +173,10 @@
     noButton.tabIndex = 0;
     noButton.style.setProperty("--no-x", selected.x + "px");
     noButton.style.setProperty("--no-y", selected.y + "px");
+    if (firstMove) {
+      glideFrom(yesButton, yesBefore, yesButton.getBoundingClientRect());
+      glideFrom(noButton, noBefore, noButton.getBoundingClientRect());
+    }
   }
 
   function moveNoButton(event) {
