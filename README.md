@@ -27,3 +27,7 @@ https://faruqalawy.github.io/ajak-date/
 - `styles.css` — visual design and responsive styles
 - `script.js` — page flow and interactions
 - `assets/` — photos and video used in the gallery
+
+## Private response storage
+
+The invitation form can send each completed response to a Cloudflare Worker, which writes a separate JSON file to a **private** GitHub repository. See [worker/SETUP.md](worker/SETUP.md). Do not put a GitHub write token in the website's JavaScript or store responses in this public repository.
