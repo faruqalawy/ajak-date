@@ -66,9 +66,9 @@
     state.noAttempts = Math.min(state.noAttempts + 1, maxAttempts);
     const growth = state.noAttempts;
     yesButton.classList.add("growing");
-    yesButton.style.setProperty("--yes-font", (16 + growth * 0.85) + "px");
-    yesButton.style.setProperty("--yes-padding-y", (15 + growth * 0.9) + "px");
-    yesButton.style.setProperty("--yes-padding-x", (28 + growth * 1) + "px");
+    yesButton.style.setProperty("--yes-font", (16 + growth * 0.65) + "px");
+    yesButton.style.setProperty("--yes-padding-y", (15 + growth * 0.75) + "px");
+    yesButton.style.setProperty("--yes-padding-x", (28 + growth * 0.8) + "px");
 
     const messages = [
       "Yakin nggak mau? 🥺",
@@ -92,8 +92,8 @@
     const noRect = noButton.getBoundingClientRect();
     const halfW = noRect.width / 2;
     const halfH = noRect.height / 2;
-    const edge = 5;
-    const gap = 10;
+    const edge = 4;
+    const gap = 6;
     const minX = halfW + edge;
     const maxX = stageRect.width - halfW - edge;
     const minY = halfH + edge;
@@ -144,14 +144,15 @@
     }
 
     // Pick another side when possible so it visibly travels around MAU.
-    const alternatives = candidates.filter((item) => item.direction !== state.lastNoDirection);
-    const pool = alternatives.length ? alternatives : candidates;
-    if (!pool.length) {
+    if (!candidates.length) {
       inviteHint.textContent = "Tombol MAU sudah besar banget, NGGAK jadi susah kabur 😭";
       return;
     }
 
-    const selected = pool[Math.floor(Math.random() * pool.length)];
+    const directionCycle = ["top", "right", "bottom", "left"];
+    const previousIndex = directionCycle.indexOf(state.lastNoDirection);
+    const nextDirection = directionCycle[(previousIndex + 1) % directionCycle.length];
+    const selected = candidates.find((item) => item.direction === nextDirection) || candidates[0];
     state.lastNoDirection = selected.direction;
     noButton.classList.add("is-fleeing");
     noButton.classList.remove("is-behind");
