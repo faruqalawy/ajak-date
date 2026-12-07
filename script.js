@@ -52,6 +52,7 @@
 
   function settleNoButton() {
     noButton.classList.remove("is-fleeing");
+    choiceStage.classList.remove("has-fleeing");
     noButton.style.removeProperty("--no-x");
     noButton.style.removeProperty("--no-y");
     noButton.setAttribute("aria-label", "Tidak mau");
@@ -89,6 +90,7 @@
       return;
     }
 
+    choiceStage.classList.add("has-fleeing");
     const stageRect = choiceStage.getBoundingClientRect();
     const yesRect = yesButton.getBoundingClientRect();
     const noRect = noButton.getBoundingClientRect();
