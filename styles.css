@@ -131,3 +131,8 @@ h2 { font-size: clamp(25px, 7vw, 33px); }
 .date-summary { white-space: pre-line; }
 .choice-stage.no-settled .btn-yes { max-width: 58%; flex-shrink: 1; }
 .choice-stage.no-settled .btn-no { max-width: 42%; flex-shrink: 0; }
+
+.choice-stage.has-fleeing .btn-yes {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  max-width: 58%; z-index: 2;
+}
