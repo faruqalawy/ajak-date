@@ -65,14 +65,14 @@
         <button class="option-card" type="button" data-value="Nonton" aria-pressed="false"><span class="option-emoji">🍿</span><span><strong>Nonton</strong><small>Pilih film yang kamu suka</small></span><span class="check-box">✓</span></button>
       </div>
       <div class="custom-activity">
-        <label for="customActivity">Punya ide agenda lain?</label>
+        <label for="customActivity">Neng Ami punya ide agenda lain?</label>
         <textarea id="customActivity" rows="2" maxlength="180" placeholder="Tulis di sini kalau ada yang belum ada di pilihan..."></textarea>
-        <small>Boleh dikosongkan, atau isi dengan ide kamu sendiri.</small>
+        <small>Boleh dikosongin atau kamu isi.</small>
       </div>
-      <div class="respondent-field">
-        <label for="respondentName">Nama / panggilan (opsional)</label>
-        <input id="respondentName" type="text" maxlength="60" autocomplete="given-name" placeholder="Biar aku tahu ini jawaban dari siapa">
-      </div>
+      <label class="public-consent" for="publicStorageConsent">
+        <input id="publicStorageConsent" type="checkbox">
+        <span>Saya paham bahwa jawaban dan informasi teknis dasar perangkat/browser akan disimpan di repositori GitHub publik dan dapat dibaca publik.</span>
+      </label>
       <div class="nav-row"><button class="btn btn-back" type="button" data-back="1">←</button><button class="btn btn-primary" id="activityNext" type="button" disabled>LANJUT ♡</button></div>
     </section>
 
@@ -81,8 +81,8 @@
       <p class="eyebrow">a little note for you</p>
       <h2>Ada sesuatu yang mau aku bilang...</h2>
       <div class="letter">
-        <p>Aku paham kamu lagi dalam kondisi yang mungkin nggak mudah. Mudah-mudahan hadiah kecil ini bisa bikin kamu sedikit bahagia.</p>
-        <p>Aku cuma ingin kamu tahu kalau ada seseorang yang senang bisa menghabiskan waktu bersamamu. ♡</p>
+        <p>Aku paham kamu lagi dalam kondisi yang mungkin nggak mudah, baik secara fisik maupun emosional. Mudah-mudahan hadiah kecil ini bisa bikin kamu sedikit bahagia.</p>
+        <p>Aku cuma pengen neng tau kalau ada seseorang yang seneng banget bisa ngabisin waktu sama kamu neng.</p>
       </div>
       <p class="signature">with love, me ♡</p>
       <div class="nav-row"><button class="btn btn-back" type="button" data-back="2">←</button><button class="btn btn-primary" id="messageNext" type="button">LANJUT ♡</button></div>
@@ -102,7 +102,7 @@
       <div class="video-memory">
         <div class="video-heading"><span>🎞️</span><div><strong>A tiny moving memory</strong><small>our photo booth moment</small></div></div>
         <img src="assets/memory-video.webp" alt="Momen photo booth bersama" loading="lazy" decoding="async">
-        <p class="video-note">Beberapa detik dari momen photo booth kita. ♡</p>
+        <p class="video-note">Beberapa momen photo booth kita kemaren.</p>
       </div>
       <div class="nav-row"><button class="btn btn-back" type="button" data-back="3">←</button><button class="btn btn-primary" id="galleryNext" type="button">SATU LAGI ♡</button></div>
     </section>
@@ -111,9 +111,9 @@
       <div class="final-art" aria-hidden="true"><span>♡</span><i>✦</i><b>♥</b><i>✧</i></div>
       <p class="eyebrow">that's all, sweetheart</p>
       <h2>Makasih ya udah mau kenal sama aku.</h2>
-      <p class="lead">Mudah-mudahan kita bisa bersama selamanya. ♡</p>
+      <p class="lead">Mudah-mudahan kita bisa sama-sama selamanya yaa.</p>
       <div class="date-summary" id="dateSummary"></div>
-      <p class="privacy-note">Saat jawaban dikirim, informasi teknis seperti browser, sistem operasi, bahasa, zona waktu, ukuran layar, dan ID acak browser akan ikut tercatat. Lokasi GPS tidak diambil.</p>
+      <p class="privacy-note">Jawaban dan informasi teknis dasar browser/perangkat akan disimpan sebagai file JSON di repositori GitHub publik. File dapat dibaca siapa pun yang mengakses repositori. Aplikasi tidak meminta lokasi GPS atau menyimpan alamat IP dalam file jawaban.</p>
       <p class="submit-status" id="submitStatus" role="status" aria-live="polite">Menyiapkan jawabanmu...</p>
       <p class="final-signature">with all my heart, ♡</p>
       <div class="end-note">the end... or just another beginning? 🌷</div>
