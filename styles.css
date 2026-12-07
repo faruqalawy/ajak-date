@@ -138,8 +138,16 @@ h2 { font-size: clamp(25px, 7vw, 33px); }
 .date-summary { white-space: pre-line; }
 
 /* Keep MAU centered while NGGAK moves around all four sides. */
+.choice-stage {
+  width: min(calc(100% + 48px), 390px);
+  margin-left: -24px;
+}
 .choice-stage.has-fleeing, .choice-stage.no-final {
   min-height: 210px; display: block;
+}
+.choice-stage.has-fleeing .btn-no {
+  padding: 9px 12px;
+  font-size: 11px;
 }
 .choice-stage.has-fleeing .btn-yes, .choice-stage.no-final .btn-yes {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
