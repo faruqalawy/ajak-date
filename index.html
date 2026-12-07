@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f8">
+  <meta name="description" content="Sebuah ajakan kecil untuk menghabiskan waktu bersama.">
+  <title>A little date invitation ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true">
+    <span>♡</span><span>♡</span><span>✿</span><span>♡</span><span>✦</span>
+  </div>
+
+  <main class="app-shell">
+    <div class="top-note"><span class="tiny-heart">♥</span> a little date invitation <span class="tiny-heart">♥</span></div>
+    <div class="progress" aria-label="Progress undangan">
+      <span class="progress-track"><span id="progressFill"></span></span>
+      <span id="progressLabel">01 / 06</span>
+    </div>
+
+    <section class="card" id="step-invite" data-step="0">
+      <div class="illustration-bubble" aria-hidden="true">
+        <span class="sparkle sparkle-a">✦</span>
+        <span class="big-heart">♥</span>
+        <span class="sparkle sparkle-b">✧</span>
+      </div>
+      <p class="eyebrow">psst... ada yang mau ngajak kamu ♡</p>
+      <h1>Halo, Neng Cantik!</h1>
+      <p class="lead">Aku mau ajak kamu <strong>date</strong> minggu ini. Kamu mau?</p>
+      <div class="choice-stage" id="choiceStage">
+        <button class="btn btn-yes" id="yesButton" type="button">MAU ♡</button>
+        <button class="btn btn-no" id="noButton" type="button" aria-label="Tidak mau">NGGAK</button>
+      </div>
+      <p class="tiny-hint" id="inviteHint">Pilih jawabanmu dengan jujur ya... (tapi semoga jawabannya MAU) 🥺</p>
+    </section>
+
+    <section class="card step-card is-hidden" id="step-day" data-step="1">
+      <div class="step-icon" aria-hidden="true">🗓️</div>
+      <p class="eyebrow">first, let's make a plan</p>
+      <h2>Kamu kosong hari apa?</h2>
+      <p class="lead">Pilih satu hari yang paling cocok buat kamu.</p>
+      <div class="option-list" id="dayOptions">
+        <button class="option-card" type="button" data-value="Jumat"><span class="option-emoji">🌷</span><span><strong>Jumat</strong><small>Friday date</small></span><span class="radio-dot"></span></button>
+        <button class="option-card" type="button" data-value="Sabtu"><span class="option-emoji">🌼</span><span><strong>Sabtu</strong><small>Saturday date</small></span><span class="radio-dot"></span></button>
+        <button class="option-card" type="button" data-value="Minggu"><span class="option-emoji">🌻</span><span><strong>Minggu</strong><small>Sunday date</small></span><span class="radio-dot"></span></button>
+      </div>
+      <div class="nav-row"><button class="btn btn-back" type="button" data-back="0">←</button><button class="btn btn-primary" id="dayNext" type="button" disabled>LANJUT ♡</button></div>
+    </section>
+
+    <section class="card step-card is-hidden" id="step-activity" data-step="2">
+      <div class="step-icon" aria-hidden="true">🎀</div>
+      <p class="eyebrow">it's your day</p>
+      <h2>Mau ngapain aja?</h2>
+      <p class="lead">Boleh pilih lebih dari satu, nanti kita atur waktunya.</p>
+      <div class="option-list" id="activityOptions">
+        <button class="option-card" type="button" data-value="Cafe" aria-pressed="false"><span class="option-emoji">☕</span><span><strong>Ngafe</strong><small>Ngobrol sambil ngemil</small></span><span class="check-box">✓</span></button>
+        <button class="option-card" type="button" data-value="Gym" aria-pressed="false"><span class="option-emoji">🏋️</span><span><strong>Gym</strong><small>Gerak bareng biar sehat</small></span><span class="check-box">✓</span></button>
+        <button class="option-card" type="button" data-value="Nonton" aria-pressed="false"><span class="option-emoji">🍿</span><span><strong>Nonton</strong><small>Pilih film yang kamu suka</small></span><span class="check-box">✓</span></button>
+      </div>
+      <div class="nav-row"><button class="btn btn-back" type="button" data-back="1">←</button><button class="btn btn-primary" id="activityNext" type="button" disabled>LANJUT ♡</button></div>
+    </section>
+
+    <section class="card step-card is-hidden" id="step-message" data-step="3">
+      <div class="step-icon" aria-hidden="true">💌</div>
+      <p class="eyebrow">a little note for you</p>
+      <h2>Ada sesuatu yang mau aku bilang...</h2>
+      <div class="letter">
+        <p>Aku tahu setiap orang punya hari-hari yang melelahkan. Aku mungkin nggak bisa membuat semuanya jadi mudah, tapi aku berharap waktu kecil yang kita habiskan bersama bisa jadi salah satu hal baik di minggu kamu.</p>
+        <p>Jadi, izinkan aku mencuri sedikit waktumu. Nggak perlu rencana yang sempurna, yang penting kita bisa menikmati hari itu bersama. ♡</p>
+      </div>
+      <p class="signature">with love, me ♡</p>
+      <div class="nav-row"><button class="btn btn-back" type="button" data-back="2">←</button><button class="btn btn-primary" id="messageNext" type="button">LANJUT ♡</button></div>
+    </section>
+
+    <section class="card step-card gallery-card is-hidden" id="step-gallery" data-step="4">
+      <div class="step-icon" aria-hidden="true">📸</div>
+      <p class="eyebrow">little pieces of us</p>
+      <h2>Our little memories</h2>
+      <p class="lead">Beberapa momen kecil yang aku simpan baik-baik.</p>
+      <div class="memory-grid">
+        <figure class="memory memory-tall"><img src="assets/photo-01.webp" alt="Kenangan berdua di photo booth" loading="lazy"><figcaption>one of my favorite smiles ♡</figcaption></figure>
+        <figure class="memory memory-offset"><img src="assets/photo-02.webp" alt="Momen berdua di photo booth" loading="lazy"><figcaption>stay close, okay?</figcaption></figure>
+        <figure class="memory"><img src="assets/photo-03.webp" alt="Mirror selfie bersama" loading="lazy"><figcaption>little adventures</figcaption></figure>
+        <figure class="memory memory-offset"><img src="assets/photo-04.webp" alt="Foto bersama di depan cermin" loading="lazy"><figcaption>you make ordinary days nice</figcaption></figure>
+      </div>
+      <div class="video-memory">
+        <div class="video-heading"><span>🎞️</span><div><strong>A tiny moving memory</strong><small>our photo booth moment</small></div></div>
+        <video controls playsinline preload="metadata" poster="assets/photo-01.webp">
+          <source src="assets/memory-video.mp4" type="video/mp4">
+          Browser kamu belum mendukung pemutaran video.
+        </video>
+        <p class="video-note">Video kenangan akan ditambahkan di sini.</p>
+      </div>
+      <div class="nav-row"><button class="btn btn-back" type="button" data-back="3">←</button><button class="btn btn-primary" id="galleryNext" type="button">SATU LAGI ♡</button></div>
+    </section>
+
+    <section class="card step-card is-hidden" id="step-finish" data-step="5">
+      <div class="final-art" aria-hidden="true"><span>♡</span><i>✦</i><b>♥</b><i>✧</i></div>
+      <p class="eyebrow">that's all, sweetheart</p>
+      <h2>Makasih ya, sudah jadi bagian dari cerita ini.</h2>
+      <p class="lead">Aku senang bisa punya kenangan-kenangan kecil ini sama kamu. Semoga masih banyak hari baik yang bisa kita buat bersama.</p>
+      <div class="date-summary" id="dateSummary"></div>
+      <p class="final-signature">with all my heart, ♡</p>
+      <div class="end-note">the end... or just another beginning? 🌷</div>
+    </section>
+
+    <footer class="site-footer">made with a little extra love <span>♥</span></footer>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
