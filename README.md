@@ -1,18 +1,29 @@
-# Ajak Date 💗
+# Ajak Date ♡
 
-Website undangan kencan interaktif dengan HTML, CSS, dan JavaScript.
+A small, mobile-first date invitation website built with plain HTML, CSS, and JavaScript.
 
-## Rencana fitur
-- Undangan dengan tombol **MAU** dan **NGGAK** yang menghindar.
-- Tombol MAU membesar setiap kali NGGAK dicoba ditekan.
-- Pilih satu hari: Jumat, Sabtu, atau Minggu.
-- Pilih beberapa aktivitas: Cafe, Gym, dan Nonton.
-- Pesan personal.
-- Galeri foto dan video kenangan.
-- Halaman penutup.
+## Included
 
-## Teknologi
-HTML, CSS, JavaScript — mobile-first, tanpa backend.
+- Playful invitation with a fleeing **NGGAK** button and a progressively growing **MAU** button
+- Single-choice date selection
+- Multi-choice activity selection
+- Personal message, photo gallery, short video, and closing page
+- Responsive layout optimized for mobile screens
 
-## Deployment
-Direncanakan melalui GitHub Pages.
+## Publish with GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**.
+4. Save and wait for GitHub Pages to finish publishing.
+
+The site will be available at:
+
+https://faruqalawy.github.io/ajak-date/
+
+## Project files
+
+- `index.html` — page structure and content
+- `styles.css` — visual design and responsive styles
+- `script.js` — page flow and interactions
+- `assets/` — photos and video used in the gallery
