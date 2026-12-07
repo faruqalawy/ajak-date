@@ -1,31 +1,33 @@
-# Private response storage setup
+# Public response storage setup
 
-The website is hosted as a static GitHub Pages site. A static page must not contain a GitHub write token: anyone can inspect the JavaScript and reuse that token. The Worker below keeps the token on the server and writes each submission as a separate JSON file.
+The website is a static GitHub Pages site. It cannot safely write to GitHub directly because a GitHub write token embedded in public JavaScript would be exposed. The Cloudflare Worker keeps the token server-side and writes each submission as a separate JSON file into this same **public** repository.
 
-## 1. Create a private repository for answers
+## Public visibility warning
 
-Create a new **private** GitHub repository, for example:
+Every response committed under `responses/` becomes public. Anyone who can access this repository can read and copy those JSON files, whether or not you personally share the repository link. Do not use this setup for sensitive or confidential responses.
 
-`faruqalawy/ajak-date-responses`
+The form now displays this fact to the respondent and requires them to acknowledge it before continuing. It records an answer (day and activity) plus limited browser/device metadata. It does not request GPS location, and the website does not put an IP address in the JSON file.
 
-Initialize it with a README so it has a default branch. Do not use the public `ajak-date` website repository for response data.
+## 1. Create a GitHub fine-grained token
 
-## 2. Create a GitHub fine-grained token
+Create a fine-grained personal access token with access limited to this repository:
 
-Create a fine-grained personal access token with access limited to the private response repository. Grant **Contents: Read and write** (Metadata read access is automatic). Keep this token secret.
+`faruqalawy/ajak-date`
 
-## 3. Deploy the Worker
+Grant **Contents: Read and write** (Metadata read access is automatic). Keep this token secret.
+
+## 2. Deploy the Worker
 
 1. Open the Cloudflare dashboard and go to **Workers & Pages**.
 2. Create a Worker, then replace its starter code with the contents of `worker.js`.
 3. Add these Worker variables:
    - `GITHUB_OWNER` = `faruqalawy`
-   - `GITHUB_REPO` = `ajak-date-responses` (or the private repository name you created)
+   - `GITHUB_REPO` = `ajak-date`
    - `ALLOWED_ORIGIN` = `https://faruqalawy.github.io`
 4. Add `GITHUB_TOKEN` as a **secret**, not a plain-text variable.
 5. Deploy the Worker and copy its `workers.dev` URL.
 
-## 4. Connect the website
+## 3. Connect the website
 
 Open `config.js` in this repository and set:
 
@@ -37,14 +39,13 @@ window.APP_CONFIG = {
 
 The Worker accepts POST requests at its root URL. Commit the change and reload the website.
 
-## 5. Read submissions
+## 4. Read submissions
 
-Each successful submission is saved as a separate file under `responses/` in the private repository. Files include the selected day, activity choices, any custom activity, optional name, submission time, browser/OS details, language, time zone, screen dimensions, and a random browser ID.
+Each successful submission is saved as a separate file under `responses/` in this public repository. Files include the selected day, activity choices, optional custom activity, submission time, browser/OS details, language, time zone, screen dimensions, and a random browser ID. No respondent name field is collected.
 
-## Privacy and limitations
+## Technical notes
 
-- The page tells the respondent which technical details are recorded. It does **not** request GPS location, collect IP addresses in the JSON, or attempt covert device fingerprinting.
-- The random browser ID is stored in localStorage. It can distinguish repeated visits from the same browser profile, but it does not identify a person and can change when browser storage is cleared or a different device/browser is used.
-- Browser and device metadata are approximate clues, not proof of identity. The optional name field is more reliable for distinguishing your own test submissions from someone else's.
-- CORS restricts normal browser submissions to the configured website origin, but it is not authentication against scripts or bots. For a public endpoint, consider adding Cloudflare Turnstile or a rate-limit rule if spam becomes a problem.
-- The website will show a warning until `responseApiUrl` is configured. No answer is uploaded to GitHub until the Worker is deployed and connected.
+- The random browser ID is stored in localStorage. It can help distinguish repeated visits from the same browser profile, but it does not identify a person and can change when browser storage is cleared or another browser/device is used.
+- Browser/device metadata is approximate and is not proof of identity.
+- CORS allows normal browser submission only from the configured GitHub Pages origin, but it is not authentication against scripts or bots. Consider rate limiting if spam becomes a problem.
+- The Worker must be deployed and `responseApiUrl` configured before submissions are actually stored.
