@@ -76,10 +76,15 @@
     celebrate();
     window.setTimeout(() => showStep(1), 420);
   });
-  noButton.addEventListener("pointerenter", moveNoButton);
+  noButton.addEventListener("pointerenter", (event) => {
+    // Pointer hover is useful on desktop; touch is handled once by pointerdown.
+    if (event.pointerType === "mouse") moveNoButton(event);
+  });
   noButton.addEventListener("pointerdown", moveNoButton);
-  noButton.addEventListener("touchstart", moveNoButton, { passive: false });
-  noButton.addEventListener("click", (event) => { event.preventDefault(); moveNoButton(event); });
+  noButton.addEventListener("click", (event) => {
+    // A safety guard in case a click is synthesized by an unusual input device.
+    event.preventDefault();
+  });
 
   document.querySelectorAll("#dayOptions .option-card").forEach((button) => {
     button.addEventListener("click", () => {
