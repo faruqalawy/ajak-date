@@ -1,4 +1,4 @@
-// Configure this after deploying worker/worker.js to Cloudflare Workers.
+// Isi dengan URL Web App Google Apps Script (lihat apps-script/SETUP.md).
 window.APP_CONFIG = {
   responseApiUrl: ""
 };
