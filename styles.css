@@ -116,3 +116,18 @@ h2 { font-size: clamp(25px, 7vw, 33px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+/* Additional fields and response status */
+.custom-activity, .respondent-field { display: grid; gap: 7px; text-align: left; margin: 2px 0 16px; }
+.custom-activity label, .respondent-field label { color: #805d6d; font-size: 12px; font-weight: 900; }
+.custom-activity textarea, .respondent-field input {
+  width: 100%; border: 1.5px solid #f1dce5; border-radius: 13px; padding: 12px 13px;
+  color: var(--ink); background: #fffafb; font: inherit; font-size: 13px; outline: none;
+}
+.custom-activity textarea { resize: vertical; min-height: 70px; }
+.custom-activity textarea:focus, .respondent-field input:focus { border-color: #ed8eac; box-shadow: 0 0 0 3px rgba(237,142,172,.13); }
+.custom-activity small { color: #ae94a0; font-size: 10px; }
+.privacy-note { margin: 15px 0 8px; color: #9c8190; font-size: 10px; line-height: 1.6; }
+.submit-status { min-height: 18px; margin: 0 0 12px; color: #d47798; font-size: 11px; font-weight: 800; line-height: 1.5; }
+.date-summary { white-space: pre-line; }
+.choice-stage.no-settled .btn-yes { max-width: 58%; flex-shrink: 1; }
+.choice-stage.no-settled .btn-no { max-width: 42%; flex-shrink: 0; }
