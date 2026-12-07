@@ -6,9 +6,10 @@ A small, mobile-first date invitation website built with plain HTML, CSS, and Ja
 
 - Playful invitation with a fleeing **NGGAK** button and a progressively growing **MAU** button
 - Single-choice date selection
-- Multi-choice activity selection
+- Multi-choice activity selection plus custom agenda input
 - Personal message, photo gallery, short video, and closing page
 - Responsive layout optimized for mobile screens
+- Response submission through a Cloudflare Worker
 
 ## Publish with GitHub Pages
 
@@ -26,8 +27,10 @@ https://faruqalawy.github.io/ajak-date/
 - `index.html` — page structure and content
 - `styles.css` — visual design and responsive styles
 - `script.js` — page flow and interactions
-- `assets/` — photos and video used in the gallery
+- `config.js` — response API endpoint
+- `worker/` — Cloudflare Worker and setup instructions
+- `assets/` — gallery images and animation
 
-## Private response storage
+## Public response storage
 
-The invitation form can send each completed response to a Cloudflare Worker, which writes a separate JSON file to a **private** GitHub repository. See [worker/SETUP.md](worker/SETUP.md). Do not put a GitHub write token in the website's JavaScript or store responses in this public repository.
+Completed responses are written as JSON files under `responses/` in this same public repository using a Cloudflare Worker. These files are publicly readable. The form discloses this and requires acknowledgment before continuing. See [worker/SETUP.md](worker/SETUP.md). Never put a GitHub write token in the website's JavaScript.
