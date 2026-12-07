@@ -144,7 +144,7 @@
 
     // Pick another side when possible so it visibly travels around MAU.
     if (!candidates.length) {
-      inviteHint.textContent = "Tombol MAU sudah besar banget, NGGAK jadi susah kabur 😭";
+      inviteHint.textContent = "Tombol MAU udah besar banget, NGGAK jadi susah kabur 😭";
       return;
     }
 
@@ -277,7 +277,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(buildResponse())
       });
-      submitStatus.textContent = "Jawaban berhasil dikirim. Terima kasih ya! ♡";
+      submitStatus.textContent = "Jawaban berhasil dikirim. Makasih yaa neng! ♡";
     } catch (error) {
       console.error("Gagal menyimpan jawaban:", error);
       submitStatus.textContent = "Jawaban belum berhasil dikirim. Coba buka halaman ini lagi nanti ya.";
