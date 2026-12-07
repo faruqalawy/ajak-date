@@ -13,7 +13,6 @@
   const dateSummary = document.getElementById("dateSummary");
   const confettiLayer = document.getElementById("confettiLayer");
   const customActivityInput = document.getElementById("customActivity");
-  const publicStorageConsent = document.getElementById("publicStorageConsent");
   const submitStatus = document.getElementById("submitStatus");
   const responseApiUrl = window.APP_CONFIG?.responseApiUrl || "";
 
@@ -214,11 +213,10 @@
   function updateActivityNext() {
     state.customActivity = customActivityInput.value.trim();
     const hasAgenda = state.activities.length > 0 || Boolean(state.customActivity);
-    activityNext.disabled = !hasAgenda || !publicStorageConsent.checked;
+    activityNext.disabled = !hasAgenda;
   }
 
   customActivityInput.addEventListener("input", updateActivityNext);
-  publicStorageConsent.addEventListener("change", updateActivityNext);
 
   function createBrowserId() {
     const storageKey = "ajakDateVisitorId";
@@ -267,18 +265,18 @@
     state.submitted = true;
 
     if (!responseApiUrl) {
-      submitStatus.textContent = "Penyimpanan belum terhubung. Jawaban ini belum masuk ke repositori.";
+      submitStatus.textContent = "Penyimpanan belum terhubung. Jawaban ini belum tersimpan.";
       return;
     }
 
     submitStatus.textContent = "Mengirim jawaban... ♡";
     try {
-      const response = await fetch(responseApiUrl, {
+      await fetch(responseApiUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        mode: "no-cors", // Apps Script tidak mengirim header CORS; respons tidak bisa dibaca
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(buildResponse())
       });
-      if (!response.ok) throw new Error("HTTP " + response.status);
       submitStatus.textContent = "Jawaban berhasil dikirim. Terima kasih ya! ♡";
     } catch (error) {
       console.error("Gagal menyimpan jawaban:", error);
