@@ -1,10 +1,12 @@
 /**
  * Cloudflare Worker: accepts a date-invitation response and stores one JSON
- * file per submission in a PRIVATE GitHub repository.
+ * file per submission in the PUBLIC website repository.
+ *
+ * IMPORTANT: response JSON files are publicly readable once committed.
  *
  * Required Worker variables:
- *   GITHUB_OWNER  - GitHub account/organization that owns the private repo
- *   GITHUB_REPO   - private repository name (do not use the public website repo)
+ *   GITHUB_OWNER  - GitHub account/organization that owns the website repo
+ *   GITHUB_REPO   - public website repository name (ajak-date)
  *   GITHUB_TOKEN  - fine-grained PAT; Contents: Read and write for that repo
  *   ALLOWED_ORIGIN - e.g. https://faruqalawy.github.io
  */
@@ -82,8 +84,7 @@ export default {
         acceptedInvitation: answers.acceptedInvitation === true,
         availableDay: cleanText(answers.availableDay, 30),
         activities: allowedActivities,
-        otherActivity: cleanText(answers.otherActivity, 180),
-        respondentName: cleanText(answers.respondentName, 60)
+        otherActivity: cleanText(answers.otherActivity, 180)
       },
       technicalMetadata: {
         submittedAt: cleanText(meta.submittedAt, 50),
