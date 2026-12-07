@@ -13,7 +13,7 @@
   const dateSummary = document.getElementById("dateSummary");
   const confettiLayer = document.getElementById("confettiLayer");
   const customActivityInput = document.getElementById("customActivity");
-  const respondentNameInput = document.getElementById("respondentName");
+  const publicStorageConsent = document.getElementById("publicStorageConsent");
   const submitStatus = document.getElementById("submitStatus");
   const responseApiUrl = window.APP_CONFIG?.responseApiUrl || "";
 
@@ -22,8 +22,8 @@
     day: "",
     activities: [],
     customActivity: "",
-    respondentName: "",
     noAttempts: 0,
+    lastNoDirection: "",
     submitted: false
   };
   const maxAttempts = 10;
@@ -51,22 +51,24 @@
   }
 
   function settleNoButton() {
-    noButton.classList.remove("is-fleeing");
     choiceStage.classList.remove("has-fleeing");
+    choiceStage.classList.add("no-final");
+    noButton.classList.remove("is-fleeing");
+    noButton.classList.add("is-behind");
     noButton.style.removeProperty("--no-x");
     noButton.style.removeProperty("--no-y");
-    noButton.setAttribute("aria-label", "Tidak mau");
-    choiceStage.classList.add("no-settled");
+    noButton.setAttribute("aria-hidden", "true");
+    noButton.tabIndex = -1;
+    inviteHint.textContent = "Hehe, tombol NGGAK akhirnya kalah sama tombol MAU 😭";
   }
 
   function growYesButton() {
     state.noAttempts = Math.min(state.noAttempts + 1, maxAttempts);
     const growth = state.noAttempts;
     yesButton.classList.add("growing");
-    yesButton.style.setProperty("--yes-font", (16 + growth * .85) + "px");
-    yesButton.style.setProperty("--yes-padding-y", (15 + growth * .9) + "px");
+    yesButton.style.setProperty("--yes-font", (16 + growth * 0.85) + "px");
+    yesButton.style.setProperty("--yes-padding-y", (15 + growth * 0.9) + "px");
     yesButton.style.setProperty("--yes-padding-x", (28 + growth * 1) + "px");
-    yesButton.style.zIndex = "2";
 
     const messages = [
       "Yakin nggak mau? 🥺",
@@ -78,59 +80,98 @@
     inviteHint.textContent = messages[Math.min(Math.floor((growth - 1) / 2), messages.length - 1)];
   }
 
-  function moveNoButton(event) {
-    if (event) event.preventDefault();
+  function randomBetween(min, max) {
+    return min + Math.random() * Math.max(0, max - min);
+  }
 
-    // The first nine attempts move away. On attempt ten it settles back into
-    // the normal flex layout, where it stays visible and can be clicked.
-    growYesButton();
-    if (state.noAttempts >= maxAttempts) {
-      settleNoButton();
-      inviteHint.textContent = "Oke, tombol NGGAK berhenti kabur. Sekarang pilih dengan jujur ya 😭";
-      return;
-    }
-
+  function placeNoButtonAroundYes() {
     choiceStage.classList.add("has-fleeing");
+
     const stageRect = choiceStage.getBoundingClientRect();
     const yesRect = yesButton.getBoundingClientRect();
     const noRect = noButton.getBoundingClientRect();
     const halfW = noRect.width / 2;
     const halfH = noRect.height / 2;
-    const minX = halfW + 6;
-    const maxX = stageRect.width - halfW - 6;
-    const minY = halfH + 6;
-    const maxY = stageRect.height - halfH - 6;
+    const edge = 5;
+    const gap = 10;
+    const minX = halfW + edge;
+    const maxX = stageRect.width - halfW - edge;
+    const minY = halfH + edge;
+    const maxY = stageRect.height - halfH - edge;
     const yesLeft = yesRect.left - stageRect.left;
     const yesTop = yesRect.top - stageRect.top;
     const yesRight = yesLeft + yesRect.width;
     const yesBottom = yesTop + yesRect.height;
-    let position = null;
+    const yesCenterX = (yesLeft + yesRight) / 2;
+    const yesCenterY = (yesTop + yesBottom) / 2;
+    const candidates = [];
 
-    for (let attempt = 0; attempt < 40; attempt += 1) {
-      const x = minX + Math.random() * Math.max(0, maxX - minX);
-      const y = minY + Math.random() * Math.max(0, maxY - minY);
-      const overlapsYes =
-        x + halfW + 8 > yesLeft &&
-        x - halfW - 8 < yesRight &&
-        y + halfH + 8 > yesTop &&
-        y - halfH - 8 < yesBottom;
-      if (!overlapsYes) {
-        position = { x, y };
-        break;
-      }
+    // Each candidate is placed fully outside one of the four edges of MAU.
+    const topY = yesTop - halfH - gap;
+    if (topY >= minY) {
+      candidates.push({
+        direction: "top",
+        x: randomBetween(Math.max(minX, yesLeft - 10), Math.min(maxX, yesRight + 10)),
+        y: topY
+      });
     }
 
-    if (!position) {
-      inviteHint.textContent = "Hmm, ruang geraknya sempit. Coba lagi ya 😭";
+    const bottomY = yesBottom + halfH + gap;
+    if (bottomY <= maxY) {
+      candidates.push({
+        direction: "bottom",
+        x: randomBetween(Math.max(minX, yesLeft - 10), Math.min(maxX, yesRight + 10)),
+        y: bottomY
+      });
+    }
+
+    const leftX = yesLeft - halfW - gap;
+    if (leftX >= minX) {
+      candidates.push({
+        direction: "left",
+        x: leftX,
+        y: randomBetween(Math.max(minY, yesTop - 8), Math.min(maxY, yesBottom + 8))
+      });
+    }
+
+    const rightX = yesRight + halfW + gap;
+    if (rightX <= maxX) {
+      candidates.push({
+        direction: "right",
+        x: rightX,
+        y: randomBetween(Math.max(minY, yesTop - 8), Math.min(maxY, yesBottom + 8))
+      });
+    }
+
+    // Pick another side when possible so it visibly travels around MAU.
+    const alternatives = candidates.filter((item) => item.direction !== state.lastNoDirection);
+    const pool = alternatives.length ? alternatives : candidates;
+    if (!pool.length) {
+      inviteHint.textContent = "Tombol MAU sudah besar banget, NGGAK jadi susah kabur 😭";
       return;
     }
 
+    const selected = pool[Math.floor(Math.random() * pool.length)];
+    state.lastNoDirection = selected.direction;
     noButton.classList.add("is-fleeing");
-    noButton.style.setProperty("--no-x", position.x + "px");
-    noButton.style.setProperty("--no-y", position.y + "px");
-    noButton.setAttribute("aria-label", "NGGAK (coba lagi kalau bisa)");
+    noButton.classList.remove("is-behind");
+    noButton.removeAttribute("aria-hidden");
+    noButton.tabIndex = 0;
+    noButton.style.setProperty("--no-x", selected.x + "px");
+    noButton.style.setProperty("--no-y", selected.y + "px");
   }
 
+  function moveNoButton(event) {
+    if (event) event.preventDefault();
+    growYesButton();
+
+    // The tenth interaction hides NGGAK directly underneath the now-larger MAU.
+    if (state.noAttempts >= maxAttempts) {
+      settleNoButton();
+      return;
+    }
+    placeNoButtonAroundYes();
+  }
   yesButton.addEventListener("click", () => {
     celebrate();
     window.setTimeout(() => showStep(1), 420);
@@ -171,12 +212,12 @@
 
   function updateActivityNext() {
     state.customActivity = customActivityInput.value.trim();
-    state.respondentName = respondentNameInput.value.trim();
-    activityNext.disabled = state.activities.length === 0 && !state.customActivity;
+    const hasAgenda = state.activities.length > 0 || Boolean(state.customActivity);
+    activityNext.disabled = !hasAgenda || !publicStorageConsent.checked;
   }
 
   customActivityInput.addEventListener("input", updateActivityNext);
-  respondentNameInput.addEventListener("input", updateActivityNext);
+  publicStorageConsent.addEventListener("change", updateActivityNext);
 
   function createBrowserId() {
     const storageKey = "ajakDateVisitorId";
@@ -204,8 +245,7 @@
         acceptedInvitation: true,
         availableDay: state.day,
         activities: state.activities,
-        otherActivity: state.customActivity,
-        respondentName: state.respondentName
+        otherActivity: state.customActivity
       },
       technicalMetadata: {
         submittedAt: new Date().toISOString(),
@@ -250,7 +290,6 @@
   document.getElementById("messageNext").addEventListener("click", () => showStep(4));
   document.getElementById("galleryNext").addEventListener("click", () => {
     state.customActivity = customActivityInput.value.trim();
-    state.respondentName = respondentNameInput.value.trim();
     const activities = state.activities.slice();
     if (state.customActivity) activities.push(state.customActivity);
     dateSummary.textContent = "Our little plan ♡\n" + state.day + " · " + (activities.join(", ") || "Agenda belum ditentukan") + "\nSemoga jadi hari yang menyenangkan.";
